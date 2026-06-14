@@ -1,0 +1,28 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  mingw-i686:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MinGW-w64
+        run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-i686 make zip
+      - name: Build
+        run: make clean && make
+      - name: Package source
+        run: make dist
+      - name: Upload DLL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mss32-proxy-i686
+          path: build/mss32.dll
+      - name: Upload source package
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-package
+          path: dist/*.zip

@@ -1,0 +1,26 @@
+# Build outputs
+/build/
+/dist/
+*.dll
+*.exe
+*.pdb
+*.obj
+*.o
+*.a
+*.lib
+*.exp
+*.map
+
+# Local game/runtime files that must not be committed
+mss32_real.dll
+SDL2.dll
+gamecontrollerdb.txt
+iw3mp.exe
+controller_proxy.log
+
+# Python/editor noise
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
